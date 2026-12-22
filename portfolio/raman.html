@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Raman Marikanti — Python Backend Developer specializing in FastAPI, Odoo ERP, PostgreSQL and scalable REST APIs.">
+<title>Raman Marikanti | Python Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CANVA-STYLE DESIGN SYSTEM
+   ============================================================ */
+:root{
+  --canvas:#f7f8f6;          /* off-white Canva canvas */
+  --canvas-2:#ffffff;
+  --soft:#eef2f0;            /* soft mint-grey panels */
+  --mint:#b8e6dc;            /* Canva mint accent */
+  --mint-2:#e3f4ef;
+  --teal:#0f766e;            /* deep teal for text accents */
+  --teal-bright:#14b8a6;
+  --ink:#0b1220;             /* near-black ink */
+  --ink-2:#1f2937;
+  --muted:#5b6675;
+  --line:#e3e8e6;
+  --navy:#0f1b2d;
+  --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+  --shadow-md:0 12px 30px rgba(15,23,42,.08);
+  --shadow-lg:0 30px 70px rgba(15,23,42,.14);
+  --radius:22px;
+  --radius-sm:14px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--canvas);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+.wrap{width:min(var(--maxw),calc(100% - 40px));margin:0 auto}
+
+/* ---------- Typography ---------- */
+h1,h2,h3,.display{font-family:'Sora','Inter',sans-serif;letter-spacing:-.03em;line-height:1.08}
+.eyebrow{
+  display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal);
+  background:var(--mint-2);padding:6px 14px;border-radius:999px;
+  margin-bottom:16px;
+}
+.section-title{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:14px}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:680px}
+
+/* ============================================================
+   NAVIGATION (sticky glass)
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,248,246,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,box-shadow .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;
+}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-bright));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem;
+  box-shadow:0 6px 16px rgba(20,184,166,.35);
+}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  padding:9px 16px;border-radius:10px;font-size:.92rem;font-weight:600;
+  color:var(--ink-2);transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--mint-2);color:var(--teal)}
+.nav-links a.active{background:var(--ink);color:#fff}
+.nav-cta{
+  padding:10px 18px;border-radius:10px;background:var(--ink);color:#fff;
+  font-weight:700;font-size:.9rem;transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,18,32,.25)}
+.burger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:10px}
+.burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.hero-blob{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;pointer-events:none;
+}
+.hero-blob.a{width:420px;height:420px;background:var(--mint);top:-120px;right:-80px}
+.hero-blob.b{width:360px;height:360px;background:#dbeafe;bottom:-140px;left:-120px}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.2fr .9fr;gap:56px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;margin:14px 0 22px;
+}
+.hero h1 .accent{
+  background:linear-gradient(120deg,var(--teal),var(--teal-bright));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-lead{font-size:1.15rem;color:var(--muted);max-width:600px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 24px;border-radius:12px;font-weight:700;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-md)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,18,32,.28)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#0b5d57;transform:translateY(-3px)}
+
+/* Photo card — Canva style */
+.photo-wrap{position:relative;justify-self:end;width:100%;max-width:280px}
+.photo-backdrop{
+  position:absolute;inset:22px -18px -18px 22px;
+  background:var(--mint);border-radius:28px;z-index:0;
+  transform:rotate(2deg);
+}
+.photo-frame{
+  position:relative;z-index:1;border-radius:28px;overflow:hidden;
+  background:var(--soft);box-shadow:var(--shadow-lg);
+  aspect-ratio:4/5;border:6px solid #fff;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-frame img.fallback{
+  object-fit:contain;background:linear-gradient(160deg,#dfe7e4,#c9d6d2);padding:18px;
+}
+.photo-badge{
+  position:absolute;z-index:2;left:-16px;bottom:28px;
+  background:#fff;border-radius:16px;padding:12px 18px;
+  box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;
+  animation:float 4s ease-in-out infinite;
+}
+.photo-badge .dot{
+  width:10px;height:10px;border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 4px rgba(34,197,94,.2);
+}
+.photo-badge strong{font-size:.85rem;display:block;line-height:1.2}
+.photo-badge span{font-size:.72rem;color:var(--muted)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Upload hint (works even without file) */
+
+
+/* ============================================================
+   STATS STRIP
+   ============================================================ */
+.stats{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-top:56px;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:22px;box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s;
+}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.stat .num{
+  font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;
+  color:var(--teal);line-height:1;
+}
+.stat .lbl{font-size:.82rem;color:var(--muted);margin-top:8px;font-weight:500}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section.block{padding:84px 0}
+section.alt{background:var(--soft)}
+.section-head{margin-bottom:44px;text-align:center}
+.section-head .section-sub{margin:0 auto}
+
+/* About cards */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--mint)}
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;background:var(--mint-2);
+  display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px;
+}
+.feature h3{font-size:1.15rem;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.95rem}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.project::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-bright));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s;
+}
+.project:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.project:hover::before{transform:scaleX(1)}
+.project.featured{
+  background:linear-gradient(150deg,var(--navy),#16283f);color:#e8f1f5;border-color:transparent;
+}
+.project.featured .project-desc{color:#a8bcc9}
+.project.featured .project-metric{color:var(--mint)}
+.project.featured .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d5e6ee}
+.project-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.project h3{font-size:1.35rem;margin-bottom:6px}
+.project-kicker{
+  font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:8px;display:block;
+}
+.project.featured .project-kicker{color:var(--mint)}
+.project-desc{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.project ul{list-style:none;margin-bottom:18px}
+.project ul li{
+  position:relative;padding-left:22px;margin-bottom:8px;font-size:.9rem;color:var(--ink-2);
+}
+.project.featured ul li{color:#c6d6e0}
+.project ul li::before{
+  content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;
+  background:var(--teal-bright);
+}
+.project-metric{
+  font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:800;
+  color:var(--teal);line-height:1;margin-bottom:4px;
+}
+.project-metric-label{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.project.featured .project-metric-label{color:#8fa8b6}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{
+  font-size:.74rem;font-weight:600;padding:6px 12px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--line);color:var(--ink-2);
+}
+
+/* Experience timeline */
+.timeline{display:grid;gap:18px}
+.job{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 32px;box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:210px 1fr;gap:28px;
+  transition:transform .25s,box-shadow .25s;
+}
+.job:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.job-date{
+  font-size:.8rem;font-weight:700;color:var(--teal);
+  background:var(--mint-2);padding:6px 12px;border-radius:999px;
+  display:inline-block;margin-bottom:10px;white-space:nowrap;
+}
+.job-company{font-weight:700;font-size:.95rem;color:var(--ink)}
+.job-role{font-size:.82rem;color:var(--muted);margin-top:2px}
+.job h3{font-size:1.2rem;margin-bottom:12px}
+.job ul{list-style:none}
+.job ul li{
+  position:relative;padding-left:22px;margin-bottom:9px;
+  color:var(--muted);font-size:.93rem;
+}
+.job ul li::before{
+  content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;
+  background:var(--teal-bright);
+}
+
+/* Skills */
+.skills-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.skill{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 20px;font-weight:600;font-size:.9rem;
+  box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,color .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.skill:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal)}
+.skill .ico{font-size:1rem}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.edu-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-sm);
+  transition:transform .25s,box-shadow .25s;
+}
+.edu-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.edu-card .badge{
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:10px;display:block;
+}
+.edu-card h3{font-size:1.1rem;margin-bottom:6px}
+.edu-card p{color:var(--muted);font-size:.9rem}
+
+/* Contact / CTA */
+.contact-card{
+  background:linear-gradient(150deg,var(--navy),#1a2e46);
+  border-radius:32px;padding:60px 48px;color:#e8f1f5;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(20,184,166,.35),transparent 70%);
+  top:-120px;right:-80px;pointer-events:none;
+}
+.contact-card .eyebrow{background:rgba(255,255,255,.1);color:var(--mint)}
+.contact-card h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px;color:#fff}
+.contact-card p{color:#a8bcc9;font-size:1.02rem;margin-bottom:8px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact-info{display:grid;gap:12px}
+.contact-row{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:14px 18px;
+  transition:background .2s,transform .2s;
+}
+.contact-row:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.contact-row .ico{
+  width:40px;height:40px;border-radius:11px;background:rgba(20,184,166,.2);
+  display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;
+}
+.contact-row .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#8fa8b6}
+.contact-row .val{font-size:.92rem;font-weight:600;color:#fff;word-break:break-word}
+
+/* Footer */
+footer{
+  background:var(--canvas);border-top:1px solid var(--line);
+  padding:32px 0;color:var(--muted);font-size:.85rem;
+}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-links{display:flex;gap:18px}
+.footer-links a:hover{color:var(--teal)}
+
+/* Back to top */
+.to-top{
+  position:fixed;bottom:26px;right:26px;z-index:90;
+  width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:var(--shadow-md);
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .3s,transform .3s,background .2s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--teal)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;
+  font-size:.88rem;font-weight:600;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.16s}
+.reveal-delay-3{transition-delay:.24s}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .photo-wrap{justify-self:start;max-width:320px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .contact-card{grid-template-columns:1fr;padding:44px 28px}
+  .job{grid-template-columns:1fr;gap:14px}
+  .nav-links{
+    position:fixed;top:72px;left:0;right:0;
+    background:rgba(247,248,246,.98);backdrop-filter:blur(16px);
+    flex-direction:column;align-items:stretch;gap:4px;
+    padding:16px 20px 24px;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-md);
+    transform:translateY(-120%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:13px 16px;font-size:.98rem}
+  .nav-cta{display:none}
+  .burger{display:flex}
+}
+@media(max-width:560px){
+  .wrap{width:min(100% - 28px,var(--maxw))}
+  .hero{padding:44px 0 64px}
+  .hero h1{font-size:2.5rem}
+  .stats{grid-template-columns:1fr 1fr;gap:12px}
+  .stat{padding:18px}
+  .stat .num{font-size:1.6rem}
+  section.block{padding:60px 0}
+  .contact-card{padding:34px 22px}
+  .contact-actions .btn{flex:1;justify-content:center}
+  .project{padding:24px}
+  .job{padding:24px}
+}
+
+/* Print (Download Resume) */
+@media print{
+  .nav,.to-top,.upload-btn,.photo-badge,.hero-blob,.toast{display:none!important}
+  body{background:#fff}
+  .reveal{opacity:1!important;transform:none!important}
+  section.block{padding:24px 0;page-break-inside:avoid}
+  .project,.job,.feature,.edu-card{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">RM</span>
+      Raman Marikanti
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero" id="home">
+  <div class="hero-blob a"></div>
+  <div class="hero-blob b"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Python Backend Developer · Hyderabad, India</span>
+        <h1>Building reliable<br><span class="accent">backend systems.</span></h1>
+        <p class="hero-lead">
+          I'm <strong>Raman Marikanti</strong>, a software engineer with 4+ years of experience
+          building REST APIs, FastAPI applications and Odoo ERP solutions. I focus on secure
+          architecture, database performance and dependable delivery.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore my work →</a>
+          <a href="mailto:marikanti.raman046@gmail.com" class="btn btn-ghost">✉ Contact me</a>
+          <button class="btn btn-teal" id="downloadResume">⬇ Download Resume</button>
+        </div>
+      </div>
+
+      <!-- PHOTO -->
+      <div class="photo-wrap">
+        <div class="photo-backdrop"></div>
+        <div class="photo-frame">
+          <img id="profilePhoto"
+               src="assets/raman.png"
+               alt="Raman Marikanti — Python Backend Developer"
+               onerror="this.onerror=null;this.classList.add('fallback');this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23c9d6d2%22/><circle cx=%22200%22 cy=%22200%22 r=%2280%22 fill=%22%23879a96%22/><rect x=%22100%22 y=%22300%22 width=%22200%22 height=%22160%22 rx=%2220%22 fill=%22%23879a96%22/><text x=%22200%22 y=%22480%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%23455%22 text-anchor=%22middle%22>Add assets/raman.jpg</text></svg>')">
+        </div>
+        <div class="photo-badge">
+          <span class="dot"></span>
+          <div>
+            <strong>Available for work</strong>
+            <span>FastAPI · Odoo · PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num" data-count="4" data-suffix="+">0+</div>
+        <div class="lbl">Years of backend development</div>
+      </div>
+      <div class="stat reveal reveal-delay-1">
+        <div class="num" data-count="10000" data-suffix="+">0+</div>
+        <div class="lbl">Daily visitor entries handled</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="num" data-count="35" data-suffix="%">0%</div>
+        <div class="lbl">Faster API responses after tuning</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="num" data-count="25" data-suffix="%">0%</div>
+        <div class="lbl">Fewer inventory stock-outs</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">About me</span>
+      <h2 class="section-title">Backend engineering with a product mindset.</h2>
+      <p class="section-sub">
+        From API design to production deployment, I enjoy solving practical business problems
+        with clean, maintainable software. Over four years I've shipped FastAPI services, custom
+        Odoo modules and PostgreSQL tuning for enterprise clients.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <article class="feature reveal">
+        <div class="feature-icon">🔌</div>
+        <h3>API development</h3>
+        <p>Designing scalable RESTful APIs with FastAPI, JWT authentication, role-based access
+           control and service-oriented architecture. Mentoring junior engineers on best practices.</p>
+      </article>
+      <article class="feature reveal reveal-delay-1">
+        <div class="feature-icon">⚙️</div>
+        <h3>ERP customization</h3>
+        <p>Developing Odoo modules and workflows across inventory, HRMS, manufacturing, sales,
+           purchase and reporting — plus version upgrades (v14 → v16/v18) and ZKTeco integrations.</p>
+      </article>
+      <article class="feature reveal reveal-delay-2">
+        <div class="feature-icon">🗄️</div>
+        <h3>Database &amp; operations</h3>
+        <p>Working with PostgreSQL, SQLAlchemy, Alembic, query optimization, Linux, Ubuntu and
+           NGINX deployments — keeping systems reliable under load.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+     ============================================================ -->
+<section class="block alt" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2 class="section-title">Things I've built</h2>
+      <p class="section-sub">Products and client solutions from my professional experience.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Featured project -->
+      <article class="project featured reveal">
+        <div class="project-head">
+          <div>
+            <span class="project-kicker">Visitor management system</span>
+            <h3>Sivitor &amp; Sivitor_Host</h3>
+          </div>
+        </div>
+        <p class="project-desc">
+          A visitor platform for busy sites — a web dashboard for hosts and a mobile app on the
+          Play Store. Led backend development end-to-end.
+        </p>
+        <ul>
+          <li>Handles <strong>10,000+ daily visitor entries</strong> through REST APIs</li>
+          <li>Real-time host notifications &amp; dashboard analytics</li>
+          <li>Role-based access control secured with JWT authentication</li>
+          <li>Mobile app holds a <strong>4.5★</strong> rating on the Play Store</li>
+        </ul>
+        <div class="project-metric">10,000+</div>
+        <div class="project-metric-label">daily visitor entries supported</div>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">JWT</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Play Store</span>
+        </div>
+      </article>
+
+      <!-- Online assessment -->
+      <article class="project reveal reveal-delay-1">
+        <span class="project-kicker">FastAPI backend</span>
+        <h3>Online Assessment App</h3>
+        <p class="project-desc">
+          Backend for an online assessment application with secure access control and
+          randomized assignment generation.
+        </p>
+        <ul>
+          <li>RBAC and JWT authentication for secure access control</li>
+          <li>Microservice generating assignments with randomized questions by difficulty</li>
+          <li>Mentored two junior developers on FastAPI best practices</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">JWT</span>
+          <span class="tag">Microservices</span>
+        </div>
+      </article>
+
+      <!-- Rentvyn -->
+      <article class="project reveal">
+        <span class="project-kicker">Hostel management</span>
+        <h3>Rentvyn</h3>
+        <p class="project-desc">
+          A FastAPI backend supporting room bookings, tenant records, payment tracking and
+          occupancy reporting.
+        </p>
+        <ul>
+          <li>Room bookings &amp; tenant records</li>
+          <li>Payment tracking &amp; occupancy reporting</li>
+          <li>JWT-based authentication with PostgreSQL storage</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">JWT</span>
+        </div>
+      </article>
+
+      <!-- Samasthi -->
+      <article class="project reveal reveal-delay-1">
+        <span class="project-kicker">Odoo &amp; FastAPI</span>
+        <h3>Samasthi Inventory</h3>
+        <p class="project-desc">
+          Enhanced inventory operations with real-time stock tracking, automated reorder alerts,
+          batch-wise management and comprehensive reporting.
+        </p>
+        <ul>
+          <li>Real-time stock tracking &amp; automated reorder alerts</li>
+          <li>Batch-wise management and reporting</li>
+          <li>Reduced stock-outs by 25% and improved operational efficiency by 30%</li>
+        </ul>
+        <div class="project-metric">25%</div>
+        <div class="project-metric-label">reduction in stock-outs</div>
+        <div class="tags">
+          <span class="tag">Odoo</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Reporting</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE
+     ============================================================ -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Career journey</span>
+      <h2 class="section-title">Where I've worked</h2>
+      <p class="section-sub">4 years 3 months of professional backend &amp; ERP engineering.</p>
+    </div>
+
+    <div class="timeline">
+
+      <article class="job reveal">
+        <div>
+          <span class="job-date">Jun 2026 – Sep 2026</span>
+          <div class="job-company">Srivyn Platforms Pvt Ltd</div>
+          <div class="job-role">Hyderabad</div>
+        </div>
+        <div>
+          <h3>Software Engineer</h3>
+          <ul>
+            <li>Led backend development for an online assessment application, implementing RBAC and JWT authentication.</li>
+            <li>Built an assignment-generation microservice with randomized questions by difficulty level.</li>
+            <li>Developed visitor management APIs supporting 10,000+ daily entries and optimized API response time by 35% using SQLAlchemy and Alembic.</li>
+            <li>Mentored two junior developers on FastAPI practices, code reviews and architecture.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal reveal-delay-1">
+        <div>
+          <span class="job-date">Oct 2024 – May 2026</span>
+          <div class="job-company">Fast Track Projects Pvt Ltd (Ftprotech)</div>
+          <div class="job-role">Hyderabad</div>
+        </div>
+        <div>
+          <h3>Odoo Developer</h3>
+          <ul>
+            <li>Developed Rentvyn hostel management backend and enhanced Samasthi inventory workflows.</li>
+            <li>Built custom Odoo modules for POS barcode screens, HRMS workflows, employee dashboards and batch slips.</li>
+            <li>Integrated ZKTeco biometric attendance with Odoo HRMS and developed parameter-driven ParamQuery reports.</li>
+            <li>Configured production servers using Ubuntu, NGINX and PostgreSQL.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal reveal-delay-2">
+        <div>
+          <span class="job-date">Aug 2022 – Sep 2024</span>
+          <div class="job-company">SDWOT</div>
+          <div class="job-role">Hyderabad</div>
+        </div>
+        <div>
+          <h3>Software Engineer</h3>
+          <ul>
+            <li>Customized Odoo modules for manufacturing, job work challan, sales, purchase, quality control and inventory.</li>
+            <li>Improved PostgreSQL queries and indexing, reducing report generation time by 35%.</li>
+            <li>Supported Odoo upgrades from v14 to v16/v18 and automated GRN creation from purchase orders, reducing manual data-entry errors by 90%.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal reveal-delay-3">
+        <div>
+          <span class="job-date">Apr 2022 – Jul 2022</span>
+          <div class="job-company">SDWOT</div>
+          <div class="job-role">Hyderabad</div>
+        </div>
+        <div>
+          <h3>Software Intern</h3>
+          <ul>
+            <li>Assisted with Odoo module development for manufacturing and inventory workflows, testing, debugging and requirement gathering.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section class="block alt" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Technical toolkit</span>
+      <h2 class="section-title">Tools I work with</h2>
+      <p class="section-sub">Backend, database, ERP and DevOps stack I use daily.</p>
+    </div>
+
+    <div class="skills-grid">
+      <span class="skill reveal"><span class="ico">🐍</span>Python</span>
+      <span class="skill reveal"><span class="ico">⚡</span>FastAPI</span>
+      <span class="skill reveal"><span class="ico">⚙️</span>Odoo Development</span>
+      <span class="skill reveal"><span class="ico">🐘</span>PostgreSQL</span>
+      <span class="skill reveal"><span class="ico">🧩</span>SQLAlchemy</span>
+      <span class="skill reveal"><span class="ico">🛠️</span>Alembic</span>
+      <span class="skill reveal"><span class="ico">🔐</span>JWT Authentication</span>
+      <span class="skill reveal"><span class="ico">🔌</span>REST APIs</span>
+      <span class="skill reveal"><span class="ico">🐧</span>Linux</span>
+      <span class="skill reveal"><span class="ico">🌐</span>NGINX</span>
+      <span class="skill reveal"><span class="ico">🌿</span>Git</span>
+      <span class="skill reveal"><span class="ico">🟨</span>JavaScript</span>
+      <span class="skill reveal"><span class="ico">🧱</span>HTML</span>
+      <span class="skill reveal"><span class="ico">🎨</span>CSS</span>
+      <span class="skill reveal"><span class="ico">📦</span>Data Migration</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION & RECOGNITION
+     ============================================================ -->
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Education &amp; recognition</span>
+      <h2 class="section-title">Learning and milestones</h2>
+    </div>
+
+    <div class="edu-grid">
+      <article class="edu-card reveal">
+        <span class="badge">Education</span>
+        <h3>B.Tech / B.E. — Civil</h3>
+        <p>Holy Mary Institute of Technology &amp; Management, Ranga Reddy · 2022</p>
+      </article>
+      <article class="edu-card reveal reveal-delay-1">
+        <span class="badge">Certification</span>
+        <h3>FastAPI Masterclass</h3>
+        <p>Udemy — advanced FastAPI development certification.</p>
+      </article>
+      <article class="edu-card reveal reveal-delay-2">
+        <span class="badge">Recognition</span>
+        <h3>Project recognition</h3>
+        <p>Recognized by Fast Track Projects Pvt Ltd in 2025 for outstanding contribution to
+           client project delivery. Sivitor mobile apps achieved a 4.5+ Play Store rating.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="block alt" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <span class="eyebrow">Let's work together</span>
+        <h2>Let's build something useful together.</h2>
+        <p>I'm open to discussing Python backend engineering, FastAPI and Odoo development opportunities.</p>
+        <p>Hyderabad, India · English · Hindi · Telugu</p>
+        <div class="contact-actions">
+          <a href="mailto:marikanti.raman046@gmail.com" class="btn btn-teal">✉ Email me</a>
+          <a href="tel:+919966267178" class="btn btn-ghost">📞 Call me</a>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <a class="contact-row" href="mailto:marikanti.raman046@gmail.com">
+          <span class="ico">✉</span>
+          <div>
+            <div class="lbl">Email</div>
+            <div class="val">marikanti.raman046@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-row" href="tel:+919966267178">
+          <span class="ico">📞</span>
+          <div>
+            <div class="lbl">Phone</div>
+            <div class="val">+91 99662 67178</div>
+          </div>
+        </a>
+        <a class="contact-row" href="https://github.com/Raman-Marikanti" target="_blank" rel="noopener">
+          <span class="ico">🐙</span>
+          <div>
+            <div class="lbl">GitHub</div>
+            <div class="val">github.com/Raman-Marikanti</div>
+          </div>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/raman-marikanti" target="_blank" rel="noopener">
+          <span class="ico">💼</span>
+          <div>
+            <div class="lbl">LinkedIn</div>
+            <div class="val">Raman Marikanti</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="year">2026</span> Raman Marikanti · Python Backend Developer</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+/* ---------- Year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Sticky nav shadow ---------- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 500);
+});
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => navLinks.classList.remove('open'))
+);
+
+/* ---------- Active nav link on scroll ---------- */
+const sections = [...document.querySelectorAll('section[id], header[id]')];
+const linkMap = {};
+document.querySelectorAll('.nav-links a').forEach(a => {
+  const id = a.getAttribute('href').slice(1);
+  if (id) linkMap[id] = a;
+});
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      Object.values(linkMap).forEach(l => l.classList.remove('active'));
+      const active = linkMap[e.target.id];
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => navObserver.observe(s));
+
+/* ---------- Scroll reveal ---------- */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---------- Animated counters ---------- */
+function animateCount(el) {
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(target * eased);
+    el.textContent = (val >= 1000 ? val.toLocaleString() : val) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+/* ---------- Photo upload (local preview) ---------- */
+const photoInput = document.getElementById('photoInput');
+const profilePhoto = document.getElementById('profilePhoto');
+
+
+/* ---------- Download resume (print to PDF) ---------- */
+document.getElementById('downloadResume').addEventListener('click', () => {
+  window.print();
+});
+
+/* ---------- Toast helper ---------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ---------- Copy email on click ---------- */
+document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+  a.addEventListener('click', () => {
+    navigator.clipboard?.writeText('marikanti.raman046@gmail.com')
+      .then(() => showToast('Email copied to clipboard'))
+      .catch(() => {});
+  });
+});
+
+/* ---------- Back to top ---------- */
+document.getElementById('toTop').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
